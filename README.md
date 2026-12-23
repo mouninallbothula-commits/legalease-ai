@@ -4,8 +4,8 @@ Intelligent legal document analysis and plain-language interpretation using grou
 
 ## Live Application
 
-- **Working Frontend URL (Shared App):** [https://ais-pre-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app](https://ais-pre-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app)
-- **Development App URL:** [https://ais-dev-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app](https://ais-dev-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app)
+- **Published / Shared App URL:** [https://ais-pre-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app](https://ais-pre-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app) *(activates after publishing the app in AI Studio)*
+- **Development App URL:** [https://ais-dev-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app](https://ais-dev-q6crn35vpsrgtftdxv3jh4-1038654245942.asia-northeast1.run.app) *(live while the AI Studio workspace is active)*
 
 > Note: Uploaded documents are saved at runtime in `data/store.json`, which is excluded from version control via `.gitignore`. Two realistic sample contracts (a SaaS Master Services Agreement and a Residential Lease Agreement) are preloaded automatically on first launch.
 

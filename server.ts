@@ -4,7 +4,6 @@ import express from 'express';
 import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { LegalDocumentRecord, ReportExportOptions } from './src/types';
 import { processUploadedDocument } from './server/documentProcessor';
 import { formatGeminiError, isGeminiConfigured } from './server/gemini';
@@ -323,16 +322,23 @@ app.use((err: any, _req: express.Request, res: express.Response, next: express.N
 });
 
 async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd =
+    process.env.NODE_ENV === 'production' ||
+    (fs.existsSync(path.resolve(process.cwd(), 'dist', 'index.html')) &&
+      process.argv[1]?.endsWith('dist/server.js'));
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
+    const cwdDist = path.resolve(process.cwd(), 'dist');
+    const distDir = fs.existsSync(path.resolve(cwdDist, 'index.html'))
+      ? cwdDist
+      : path.dirname(new URL(import.meta.url).pathname);
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       const indexHtml = path.resolve(distDir, 'index.html');
